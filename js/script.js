@@ -1,3 +1,60 @@
+const backgroundAudio = document.getElementById('bgAudio');
+const muteBtn = document.getElementById('muteBtn');
+let bgAudioResumeAt = 0;
+let bgAudioLocked = false;
+
+function pauseBackgroundAudio() {
+  if (!backgroundAudio) return;
+  if (!backgroundAudio.paused && Number.isFinite(backgroundAudio.currentTime)) {
+   bgAudioResumeAt = backgroundAudio.currentTime;
+  }
+  backgroundAudio.pause();
+}
+
+function resumeBackgroundAudio() {
+  if (!backgroundAudio) return;
+  if (bgAudioLocked) return;
+
+  const safeTime = Number.isFinite(bgAudioResumeAt) ? bgAudioResumeAt : 0;
+  backgroundAudio.currentTime = Math.min(safeTime, backgroundAudio.duration || safeTime || 0);
+
+  backgroundAudio.play().catch(() => {});
+}
+
+function tryStartBackgroundAudio() {
+  if (!backgroundAudio) return;
+  if (backgroundAudio.muted) return;
+
+  backgroundAudio.loop = true;
+  backgroundAudio.volume = 0.7;
+  backgroundAudio.play().catch(() => {
+   setTimeout(() => {
+     if (!backgroundAudio.paused && backgroundAudio.currentTime > 0) return;
+     backgroundAudio.play().catch(() => {});
+   }, 200);
+  });
+}
+
+if (backgroundAudio) {
+  backgroundAudio.addEventListener('ended', () => {
+   backgroundAudio.currentTime = 0;
+   backgroundAudio.play().catch(() => {});
+  });
+
+  if (muteBtn) {
+   muteBtn.addEventListener('click', () => {
+     const isMuted = !backgroundAudio.muted;
+     backgroundAudio.muted = isMuted;
+     muteBtn.textContent = isMuted ? '🔇' : '◉';
+     if (!isMuted) {
+       resumeBackgroundAudio();
+     } else {
+       pauseBackgroundAudio();
+     }
+   });
+  }
+}
+
 const media = {
   name: 'Ayesha',
   nickname: 'Ayushuu',
@@ -46,10 +103,17 @@ if (img) {
 }
 if (introVideo) {
   introVideo.muted = true;
-  introVideo.play().catch(() => {});
-  introVideo.onended = () => {
-    startProfiles();
+  introVideo.onplay = () => {
+   tryStartBackgroundAudio();
   };
+  introVideo.onended = () => {
+   startProfiles();
+   resumeBackgroundAudio();
+  };
+  introVideo.play().catch(() => {});
+  setTimeout(() => {
+   tryStartBackgroundAudio();
+  }, 300);
 }
 const heroEl = document.querySelector('.hero');
 if (heroEl) {
@@ -106,7 +170,16 @@ function openPlayer(item) {
   playerModal.classList.remove('hidden');
   playerTitle.textContent = item.title;
   video.src = item.video;
-  video.play().catch(() => {});
+  bgAudioLocked = true;
+  pauseBackgroundAudio();
+  video.onended = () => {
+    bgAudioLocked = false;
+    resumeBackgroundAudio();
+  };
+  video.play().catch(() => {
+    bgAudioLocked = false;
+    resumeBackgroundAudio();
+  });
 }
 
 function toggleList(item) {
@@ -120,9 +193,13 @@ function toggleList(item) {
 
 function closeModals() {
   document.querySelectorAll('.modal').forEach(modal => modal.classList.add('hidden'));
-  video.pause();
-  video.removeAttribute('src');
-  video.load();
+  if (video) {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
+  bgAudioLocked = false;
+  resumeBackgroundAudio();
 }
 
 document.querySelectorAll('[data-close]').forEach(button => {
@@ -182,6 +259,10 @@ document.getElementById('creditsBtn').onclick = () => {
 
 document.getElementById('replay').onclick = () => location.reload();
 window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30));
+window.addEventListener('pointerdown', tryStartBackgroundAudio, { once: true });
+window.addEventListener('keydown', tryStartBackgroundAudio, { once: true });
+
+tryStartBackgroundAudio();
 
 const birthdayBtn = document.createElement('button');
 birthdayBtn.className = 'btn primary floating-birthday-btn';
