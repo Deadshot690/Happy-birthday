@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayushuu Originals</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="intro">
+  <video id="introVideo" class="intro-video" muted autoplay playsinline>
+    <source src="assets/videos/AYUSHU.mp4" type="video/mp4">
+  </video>
+</div>
+
+<section id="profiles" class="screen hidden">
+  <div class="profile-wrap">
+    <h1>Who's watching?</h1>
+    <div class="profiles">
+      <div class="profile" data-enter>
+        <img id="profileImg" src="assets/images/ayushuu-photo-4.jpeg" alt="Ayushuu profile">
+        <p>Ayushuu</p>
+      </div>
+      <div class="profile" data-enter>
+        <img class="avatar" src="assets/images/ayushuu-photo-1.jpeg" alt="The Main Character profile">
+        <p>The Main Character</p>
+      </div>
+      <div class="profile" data-enter>
+        <img class="avatar" src="assets/images/ayushuu-photo-7.jpeg" alt="Our Story profile">
+        <p>Our Story</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="app">
+<nav class="nav" id="nav"><div class="brand">AYUSHUU<span> ORIGINALS</span></div><div class="links"><a href="#home">Home</a><a href="#movies">Movies</a><a href="#series">Series</a><a href="#memories">Memories</a><a href="#mylist">My List</a></div><div class="nav-right"><button class="iconbtn" id="searchBtn">⌕</button><button class="iconbtn" id="muteBtn">◉</button></div></nav>
+<section class="hero" id="home"><div class="hero-content"><div class="eyebrow">AYUSHUU ORIGINALS · A BIRTHDAY SPECIAL</div><h1>The Story of Ayushuu</h1><div class="meta">2026 · 1 Season · HD</div><p class="desc">A collection of memories, laughter, chaos and beautiful moments that make Ayushuu impossible to forget.</p><div class="actions"><button class="btn primary" id="heroPlay">▶ Play</button><button class="btn secondary" id="heroList">＋ My List</button></div></div></section>
+<main id="content"></main>
+<div class="footer">AYUSHUU ORIGINALS · Your story is only getting started.</div>
+</div>
+
+<div class="modal hidden" id="detailModal"><div class="modal-box"><button class="close" data-close>×</button><img class="detail-img" id="detailImg" alt="Selected memory image"><div class="detail-body"><h2 id="detailTitle"></h2><div id="detailMeta"></div><p id="detailDesc"></p><div class="actions"><button class="btn primary" id="detailPlay">▶ Play</button><button class="btn secondary" id="detailList">＋ My List</button></div></div></div></div>
+<div class="modal hidden" id="playerModal"><div class="player"><button class="close" data-close>×</button><div class="player-title" id="playerTitle"></div><video id="video" controls></video></div></div>
+<div class="modal hidden" id="searchModal"><div class="modal-box search-modal-box"><button class="close" data-close>×</button><input id="search" class="search-input" placeholder="Search memories..."><div id="results" class="search-results"></div></div></div>
+<div class="birthday hidden" id="birthday"><div class="birthday-inner"><div class="birthday-line">Some people enter your life...</div><div class="birthday-line">...and somehow make ordinary moments...</div><div class="birthday-line">...feel like scenes from a movie.</div><div class="birthday-line birthday-final">HAPPY BIRTHDAY, AYUSHUU</div><button class="btn primary birthday-continue" id="creditsBtn">Continue</button></div></div>
+<div class="credits hidden" id="credits"><div class="credit-scroll"><h1>THE END</h1><p><b>A STORY ABOUT</b>AYUSHUU</p><p><b>DIRECTED BY</b>Life</p><p><b>WRITTEN BY</b>Memories</p><p><b>PRODUCED BY</b>Fate & Destiny</p><p><b>STARRING</b>Ayesha</p><p><b>FEATURING</b>The People Who Matter</p><p><b>CINEMATOGRAPHY</b>Our Camera Roll</p><p><b>EDITED BY</b>Time</p><p><b>SOUNDTRACK</b>Our Favorite Songs</p><p><b>SPECIAL THANKS TO</b>Every Little Moment</p><h1 class="credit-title">HAPPY BIRTHDAY<br>AYUSHUU</h1><p>Your story is only getting started.</p><button class="btn primary" id="replay">Replay</button></div></div>
+
+<script src="js/sections.js"></script>
+<script src="js/script.js"></script>
+</body></html>
